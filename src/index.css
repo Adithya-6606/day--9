@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --shadow-card: 0 1px 2px 0 rgba(0,0,0,0.1), 0 1px 3px 0 rgba(0,0,0,0.06);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-100 antialiased;
+}
+
+.container-max {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.card {
+  @apply bg-neutral-900/50 border border-neutral-800 rounded-xl shadow-card;
+}
+
+.input {
+  @apply w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm placeholder-neutral-400 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-brand-600 text-white hover:bg-brand-700;
+}
+
+.btn-secondary {
+  @apply bg-neutral-800 text-neutral-100 hover:bg-neutral-700;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+}
+
+.badge-up {
+  @apply bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20;
+}
+
+.badge-down {
+  @apply bg-red-500/10 text-red-400 ring-1 ring-inset ring-red-500/20;
+}
+
+.badge-paused {
+  @apply bg-neutral-700/40 text-neutral-300 ring-1 ring-inset ring-neutral-600/40;
+}
