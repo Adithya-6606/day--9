@@ -1,13 +1,90 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Health Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <h1>Health Checker</h1>
+      <nav class="header-actions">
+        <button id="start-stop-btn" class="btn">Start</button>
+        <button id="check-all-btn" class="btn">Check Now</button>
+        <button id="clear-results-btn" class="btn btn-ghost">Clear Results</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2 class="panel-title">Add Target</h2>
+      <form id="add-target-form" class="form-grid">
+        <label>
+          <span>Name</span>
+          <input type="text" id="target-name" placeholder="GitHub API" />
+        </label>
+        <label>
+          <span>URL</span>
+          <input type="url" id="target-url" placeholder="https://api.example.com/health" required />
+        </label>
+        <label>
+          <span>Method</span>
+          <select id="target-method">
+            <option value="GET" selected>GET</option>
+            <option value="HEAD">HEAD</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Settings</h2>
+      <div class="settings-grid">
+        <label>
+          <span>Interval (seconds)</span>
+          <input type="number" id="interval-seconds" min="2" value="15" />
+        </label>
+        <label>
+          <span>Timeout (seconds)</span>
+          <input type="number" id="timeout-seconds" min="1" value="5" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Targets</h2>
+      <div class="table-wrap">
+        <table id="targets-table" class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>URL</th>
+              <th>Status</th>
+              <th>Latency</th>
+              <th>Code</th>
+              <th>Last Checked</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Checks run in your browser. Some sites may block cross-origin requests.</small>
+    </div>
+  </footer>
+
+  <script defer src="app.js"></script>
+  <noscript><strong>This app requires JavaScript.</strong></noscript>
+</body>
 </html>
